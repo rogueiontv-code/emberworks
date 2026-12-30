@@ -34,8 +34,7 @@ public class Preview implements FabricClientGameTest {
                     item replace entity @a hotbar.4 with emberworks:thermometer
                     tp @a 6.5 -59 1.6 5 12
                     """.split("\n")) if (!c.isBlank()) world.getServer().runCommand(c.trim());
-            context.waitTicks(420);
-            world.getClientWorld().waitForChunksRender();
+            context.waitTicks(460);
             context.takeScreenshot("one");
             world.getServer().runCommand("tp @a 4.6 -59 3.6 12 14");
             context.waitTicks(20);

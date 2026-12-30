@@ -1,5 +1,7 @@
 package com.rogueion.emberworks.registry;
 
+import java.util.List;
+
 import com.rogueion.emberworks.item.HandDrillItem;
 import com.rogueion.emberworks.item.ThermometerItem;
 import com.rogueion.emberworks.platform.Platform;
@@ -32,17 +34,15 @@ public final class ModItems {
     }
 
     public static void registerTab(Registrar<CreativeModeTab> registrar) {
-        registrar.add("main", key -> Platform.INSTANCE.creativeTab()
-                .title(Component.translatable("itemGroup.emberworks.main"))
-                .icon(() -> new ItemStack(FIREBOX))
-                .displayItems((parameters, output) -> {
-                    output.accept(FIREBOX);
-                    output.accept(COPPER_CONDUIT);
-                    output.accept(THERMOMETER);
-                    output.accept(HandDrillItem.setCharge(new ItemStack(HAND_DRILL), HandDrillItem.FULL_CHARGE));
-                    output.accept(HAND_DRILL);
-                })
-                .build());
+        registrar.add("main", key -> Platform.INSTANCE.creativeTab(
+                Component.translatable("itemGroup.emberworks.main"),
+                () -> new ItemStack(FIREBOX),
+                () -> List.of(
+                        new ItemStack(FIREBOX),
+                        new ItemStack(COPPER_CONDUIT),
+                        new ItemStack(THERMOMETER),
+                        HandDrillItem.setCharge(new ItemStack(HAND_DRILL), HandDrillItem.FULL_CHARGE),
+                        new ItemStack(HAND_DRILL))));
     }
 
     private static Item block(Registrar<Item> registrar, String name, Block block) {

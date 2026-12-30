@@ -281,7 +281,7 @@ public class EmberworksTests {
         return HandDrillItem.setCharge(new ItemStack(ModItems.HAND_DRILL), charge);
     }
 
-    /** A player two blocks north of the target, holding the item and looking right at it. */
+    /** A player just north of the target, holding the item and looking right at it. */
     private static ServerPlayer player(GameTestHelper helper, ItemStack held, BlockPos target) {
         ServerPlayer player = FakePlayer.get(helper.getLevel(),
                 new GameProfile(UUID.nameUUIDFromBytes(target.toShortString().concat(helper.absolutePos(target).toShortString()).getBytes()), "Tester"));
@@ -289,7 +289,7 @@ public class EmberworksTests {
         player.setGameMode(GameType.SURVIVAL);
         player.setShiftKeyDown(false);
         player.stopUsingItem();
-        player.setPos(center.x, center.y - player.getEyeHeight(), center.z - 2);
+        player.setPos(center.x, center.y - player.getEyeHeight(), center.z - 1.2);
         player.setYRot(0);
         player.setYHeadRot(0);
         player.setXRot(0);

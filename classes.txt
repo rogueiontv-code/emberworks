@@ -1,0 +1,67 @@
+common net.minecraft.world.level.block.entity.BlockEntity
+common net.minecraft.world.level.block.entity.BlockEntityType (\(|builder|create)
+common net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier
+common net.minecraft.world.level.block.entity.BaseContainerBlockEntity
+common net.minecraft.world.level.storage.ValueInput
+common net.minecraft.world.level.storage.ValueOutput
+common net.minecraft.world.level.block.state.BlockBehaviour
+common net.minecraft.world.level.block.Block
+common net.minecraft.world.level.block.BaseEntityBlock
+common net.minecraft.world.level.block.PipeBlock
+common net.minecraft.world.level.block.ChorusPlantBlock
+common net.minecraft.world.level.block.AbstractFurnaceBlock
+common net.minecraft.world.level.block.FurnaceBlock
+common net.minecraft.world.level.block.HorizontalDirectionalBlock
+common net.minecraft.world.item.Item
+common net.minecraft.world.item.Item$Properties
+common net.minecraft.world.item.ToolMaterial
+common net.minecraft.world.item.component.Tool
+common net.minecraft.world.item.ItemUseAnimation
+common net.minecraft.world.item.context.UseOnContext
+common net.minecraft.world.item.CreativeModeTab \(
+common net.minecraft.world.item.CreativeModeTab$Builder
+common net.minecraft.core.component.DataComponentType$Builder
+common net.minecraft.world.level.block.entity.FuelValues
+common net.minecraft.world.level.Level (fuel|blockEntityChanged|dimension|isClientSide|playSound|setBlock|hasNeighborSignal|isLoaded|getGameTime|clip|playLocalSound)
+common net.minecraft.world.level.SignalGetter
+common net.minecraft.world.level.LevelReader (hasChunk|isLoaded)
+common net.minecraft.world.phys.AABB clip
+common net.minecraft.world.entity.player.Player (pick|sendOverlay|displayClient|Message|InteractionRange|stopUsing|Infinite|mayBuild|getInventory)
+common net.minecraft.world.entity.LivingEntity (UsingItem|useItem|UseItem)
+common net.minecraft.world.entity.Entity (pick\(|getEye|getLook|getView)
+common net.minecraft.server.level.ServerPlayer (essage|gameMode|level\(\))
+common net.minecraft.server.level.ServerPlayerGameMode
+common net.minecraft.server.level.ServerLevel (sendParticles|getServer|getAll)
+common net.minecraft.world.Container
+common net.minecraft.world.WorldlyContainer
+common net.minecraft.world.Containers
+common net.minecraft.world.InteractionResult
+common net.minecraft.world.level.block.RenderShape
+common net.minecraft.world.level.block.entity.BlockEntityTicker
+common net.minecraft.world.level.ScheduledTickAccess
+common net.minecraft.world.level.block.state.properties.BlockStateProperties (LIT|HORIZONTAL_FACING|NORTH|POWERED|LEVEL|TRIGGER)
+common net.minecraft.world.level.block.state.properties.EnumProperty create
+common net.minecraft.world.level.block.state.properties.IntegerProperty create
+common net.minecraft.sounds.SoundEvents (FURNACE|FIRE_EXT|FIRECHARGE|LAVA|COPPER|BEACON|RESPAWN|DISPENSER|LEVER|COMPARATOR|FLINT|BLASTFURNACE|GRINDSTONE)
+common net.minecraft.core.particles.ParticleTypes (FLAME|SMOKE|LAVA|SPARK|CLOUD)
+common net.minecraft.world.level.chunk.LevelChunk (lockEntit|Unsaved|Loaded)
+common net.minecraft.world.level.block.SoundType (COPPER|METAL|STONE|NETHERITE|HEAVY)
+common net.minecraft.tags.BlockTags (MINEABLE|INCORRECT_FOR_IRON|NEEDS)
+common net.minecraft.world.item.ItemStack (Tool|Bar|get\(|set\(|update\(|isSame|hurt|shrink|consume|split|OPTIONAL|CODEC)
+common net.minecraft.world.item.component.TooltipDisplay
+common net.minecraft.world.level.redstone.Orientation (random|static)
+common net.minecraft.world.level.storage.loot.LootParams$Builder
+common net.minecraft.world.phys.shapes.Shapes
+common net.minecraft.world.phys.BlockHitResult
+common net.minecraft.core.NonNullList (with|create)
+common net.minecraft.world.ContainerHelper
+common net.minecraft.util.Unit
+common net.minecraft.gametest.framework.GameTestHelper
+fabric net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+fabric net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab
+fabric net.fabricmc.fabric.api.item.v1.FabricItem
+neoforge net.minecraft.world.level.block.entity.BlockEntityType (\(|builder|create)
+neoforge net.minecraft.world.item.CreativeModeTab \(
+neoforge net.neoforged.neoforge.registries.RegisterEvent
+neoforge net.neoforged.neoforge.registries.RegisterEvent$RegisterHelper
+neoforge net.neoforged.neoforge.event.level.LevelEvent$Unload

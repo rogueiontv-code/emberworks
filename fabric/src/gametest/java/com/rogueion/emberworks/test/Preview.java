@@ -41,9 +41,15 @@ public class Preview implements FabricClientGameTest {
             context.takeScreenshot("two");
             world.getServer().runCommand("summon minecraft:armor_stand 11.5 -59 4.5 {ShowArms:1b,NoBasePlate:1b,Rotation:[140f,0f],equipment:{mainhand:{id:\"emberworks:hand_drill\",count:1,components:{\"emberworks:heat_charge\":4000}}}}");
             world.getServer().runCommand("item replace entity @a weapon.mainhand with emberworks:thermometer");
-            world.getServer().runCommand("tp @a 9.5 -59 2.2 -30 12");
+            world.getServer().runCommand("tp @a 10.2 -59 2.4 -22 14");
             context.waitTicks(20);
             context.takeScreenshot("three");
+            world.getServer().runCommand("item replace entity @a weapon.mainhand with emberworks:hand_drill[emberworks:heat_charge=2500]");
+            world.getServer().runCommand("tp @a 6.5 -59 -3.5 180 20");
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.getInput().pressKey(options -> options.keyTogglePerspective);
+            context.waitTicks(40);
+            context.takeScreenshot("four");
         }
     }
 }

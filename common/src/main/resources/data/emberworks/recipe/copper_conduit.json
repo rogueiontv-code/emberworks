@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "LLL",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "emberworks:copper_conduit",
+    "count": 8
+  }
+}

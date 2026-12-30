@@ -1,0 +1,22 @@
+{
+  "itemGroup.emberworks.main": "Emberworks",
+  "block.emberworks.firebox": "Firebox",
+  "block.emberworks.copper_conduit": "Copper Conduit",
+  "item.emberworks.thermometer": "Thermometer",
+  "item.emberworks.hand_drill": "Hand Drill",
+  "heat.emberworks.cold": "Cold",
+  "heat.emberworks.warm": "Warm",
+  "heat.emberworks.hot": "Hot",
+  "heat.emberworks.white_hot": "White hot",
+  "message.emberworks.firebox": "Set to %s · Now %s · Fuel: %s",
+  "message.emberworks.firebox.redstone": "(off: redstone signal)",
+  "message.emberworks.firebox.no_conduit": "(needs a conduit beside it)",
+  "message.emberworks.firebox.no_fuel": "(needs fuel)",
+  "message.emberworks.firebox.weak_fuel": "(this fuel only reaches %s)",
+  "message.emberworks.thermometer": "%s · %s · Conduits: %s · Machines: %s",
+  "message.emberworks.thermometer.alone": "%s · Not connected",
+  "message.emberworks.drill.full": "Fully charged",
+  "message.emberworks.drill.cold": "Too cold to charge. This line needs to reach %s.",
+  "tooltip.emberworks.hand_drill.charge": "Charge: %s / %s blocks",
+  "tooltip.emberworks.hand_drill.how": "Hold right-click on a hot conduit to charge"
+}

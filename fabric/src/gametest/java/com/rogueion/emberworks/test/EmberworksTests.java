@@ -89,16 +89,17 @@ public class EmberworksTests {
     @GameTest(maxTicks = 200)
     public void breakingTheLineKeepsBothHalvesHot(GameTestHelper helper) {
         placeLine(helper).setItem(0, new ItemStack(Items.COAL, 2));
+        double[] before = {0};
         helper.runAfterDelay(100, () -> {
-            double before = temperature(helper, FAR);
-            helper.assertTrue(before > 400, "should be warm by now, is " + before);
+            before[0] = temperature(helper, FAR);
+            helper.assertTrue(before[0] > 400, "should be warm by now, is " + before[0]);
             helper.setBlock(NEAR.east(), Blocks.AIR);
             helper.assertBlockProperty(NEAR, PipeBlock.EAST, false);
-            helper.runAfterDelay(2, () -> {
-                assertNear(helper, before, temperature(helper, FAR), 3);
-                helper.assertTrue(network(helper, NEAR) != network(helper, FAR), "should be two lines now");
-                helper.succeed();
-            });
+        });
+        helper.runAfterDelay(102, () -> {
+            assertNear(helper, before[0], temperature(helper, FAR), 3);
+            helper.assertTrue(network(helper, NEAR) != network(helper, FAR), "should be two lines now");
+            helper.succeed();
         });
     }
 
@@ -107,8 +108,10 @@ public class EmberworksTests {
         FireboxBlockEntity firebox = placeLine(helper);
         firebox.setItem(0, new ItemStack(Items.COAL, 2));
         firebox.setTarget(700);
+        double[] before = {0};
         helper.runAfterDelay(160, () -> {
-            double before = temperature(helper, FAR);
+            before[0] = temperature(helper, FAR);
+            assertNear(helper, 700, before[0], 1);
             var registries = helper.getLevel().registryAccess();
             BlockPos pos = helper.absolutePos(FAR);
             CompoundTag saved = helper.getLevel().getBlockEntity(pos).saveWithFullMetadata(registries);
@@ -121,11 +124,11 @@ public class EmberworksTests {
             helper.assertTrue(loaded != firebox, "should be a new Firebox");
             helper.assertValueEqual(loaded.target(), 700, "target");
             helper.assertValueEqual(loaded.getItem(0).getCount(), 1, "coal left");
-            helper.runAfterDelay(3, () -> {
-                assertNear(helper, before, temperature(helper, FAR), 1);
-                helper.assertTrue(network(helper, FIREBOX) == network(helper, FAR), "should be one line again");
-                helper.succeed();
-            });
+        });
+        helper.runAfterDelay(163, () -> {
+            assertNear(helper, before[0], temperature(helper, FAR), 1);
+            helper.assertTrue(network(helper, FIREBOX) == network(helper, FAR), "should be one line again");
+            helper.succeed();
         });
     }
 
@@ -231,21 +234,21 @@ public class EmberworksTests {
         click(helper, player, NEAR);
         helper.assertFalse(player.isUsingItem(), "a cold line shouldn't charge");
 
+        int[] ticks = {0};
+        helper.onEachTick(() -> {
+            if (!player.isUsingItem()) return;
+            ticks[0]++;
+            ModItems.HAND_DRILL.onUseTick(helper.getLevel(), player, player.getMainHandItem(), 1000 - ticks[0]);
+        });
         helper.runAfterDelay(150, () -> {
             InteractionResult result = click(helper, player, NEAR);
             helper.assertTrue(result.consumesAction() && player.isUsingItem(), "should start charging");
-            int[] ticks = {0};
-            helper.onEachTick(() -> {
-                if (!player.isUsingItem()) return;
-                ticks[0]++;
-                ModItems.HAND_DRILL.onUseTick(helper.getLevel(), player, player.getMainHandItem(), 1000 - ticks[0]);
-            });
-            helper.runAfterDelay(110, () -> {
-                helper.assertValueEqual(HandDrillItem.charge(player.getMainHandItem()), HandDrillItem.FULL_CHARGE, "charge");
-                helper.assertValueEqual(ticks[0], 100, "ticks to charge");
-                helper.assertFalse(player.isUsingItem(), "should stop when full");
-                helper.succeed();
-            });
+        });
+        helper.runAfterDelay(260, () -> {
+            helper.assertValueEqual(HandDrillItem.charge(player.getMainHandItem()), HandDrillItem.FULL_CHARGE, "charge");
+            helper.assertValueEqual(ticks[0], 100, "ticks to charge");
+            helper.assertFalse(player.isUsingItem(), "should stop when full");
+            helper.succeed();
         });
     }
 
@@ -253,7 +256,10 @@ public class EmberworksTests {
 
     private static FireboxBlockEntity placeLine(GameTestHelper helper) {
         helper.setBlock(FIREBOX, ModBlocks.FIREBOX);
-        for (int x = NEAR.getX(); x <= FAR.getX(); x++) helper.setBlock(new BlockPos(x, 1, 1), ModBlocks.COPPER_CONDUIT);
+        for (int x = NEAR.getX(); x <= FAR.getX(); x++) {
+            BlockPos pos = new BlockPos(x, 1, 1);
+            helper.setBlock(pos, Block.updateFromNeighbourShapes(ModBlocks.COPPER_CONDUIT.defaultBlockState(), helper.getLevel(), helper.absolutePos(pos)));
+        }
         return helper.getBlockEntity(FIREBOX, FireboxBlockEntity.class);
     }
 

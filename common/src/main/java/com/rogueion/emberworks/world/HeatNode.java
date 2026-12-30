@@ -30,14 +30,13 @@ public final class HeatNode {
     public void join() {
         if (manager != null || !(owner.getLevel() instanceof ServerLevel level)) return;
         manager = HeatManager.of(level);
-        if (conduit) manager.addConduit(owner.getBlockPos(), temperature);
-        else manager.addDevice(owner.getBlockPos(), temperature);
+        manager.add(owner.getBlockPos(), this, conduit, temperature);
     }
 
     public void leave() {
         if (manager == null) return;
         temperature = temperature();
-        manager.remove(owner.getBlockPos());
+        manager.remove(owner.getBlockPos(), this);
         manager = null;
     }
 

@@ -1,5 +1,6 @@
 package com.rogueion.emberworks.world;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
@@ -30,6 +31,7 @@ public final class HeatManager {
 
     private final ServerLevel level;
     private final HeatGrid grid;
+    private final Map<Long, HeatNode> nodes = new HashMap<>();
     private final Set<Long> leaving = new HashSet<>();
     private final Set<Long> glowQueue = new LinkedHashSet<>();
     private final Map<HeatNetwork, Double> savedAt = new WeakHashMap<>();
@@ -63,20 +65,23 @@ public final class HeatManager {
         return grid.temperatureAt(pos.asLong());
     }
 
-    void addConduit(BlockPos pos, double temperature) {
+    void add(BlockPos pos, HeatNode node, boolean conduit, double temperature) {
+        long key = pos.asLong();
+        // The game adds a replacement block entity before it removes the old one, so the old one goes first here.
+        if (nodes.put(key, node) != null) leaving.add(key);
         removeLeaving();
-        grid.addConduit(pos.asLong(), temperature);
-        glowQueue.add(pos.asLong());
+
+        if (conduit) {
+            grid.addConduit(key, temperature);
+            glowQueue.add(key);
+        } else {
+            grid.addDevice(key, temperature);
+        }
     }
 
-    void addDevice(BlockPos pos, double temperature) {
-        removeLeaving();
-        grid.addDevice(pos.asLong(), temperature);
-    }
-
-    /** Broken blocks and unloading chunks wait here, so a whole chunk leaves its networks in one go. */
-    void remove(BlockPos pos) {
-        leaving.add(pos.asLong());
+    /** Broken blocks and unloading chunks wait a moment, so a whole chunk leaves its networks in one go. */
+    void remove(BlockPos pos, HeatNode node) {
+        if (nodes.remove(pos.asLong(), node)) leaving.add(pos.asLong());
     }
 
     private void removeLeaving() {

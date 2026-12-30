@@ -17,3 +17,13 @@ jobs:
           for m in common fabric neoforge; do ./gradlew -q -I /tmp/cp.gradle :$m:cp | grep '^CP=' | cut -c4- > /tmp/$m.cp; done
           set +e
           while read -r m c f; do echo "@@ $m $c"; javap -protected -cp "$(cat /tmp/$m.cp)" "$c" 2>&1 | grep -E "${f:-.}" | sed 's/java\.lang\.//g;s/java\.util\.//g;s/net\.minecraft\.//g'; done < classes.txt
+          J=$(tr ':' '\n' < /tmp/common.cp | while read -r j; do unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.class' && echo "$j"; done | head -1); echo "@@ JAR $J"
+          echo "@@ CODE furnace"; javap -p -c -cp "$(cat /tmp/common.cp)" net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity | grep -A60 -E "(serverTick|getBurnDuration|isFuel|canPlaceItem)\(" | grep -E "Method|Field|\(" | head -90
+          echo "@@ CODE destroyBlock"; javap -p -c -cp "$(cat /tmp/common.cp)" net.minecraft.server.level.ServerPlayerGameMode | sed -n '/ destroyBlock(/,/return$/p' | grep -E "Method|Field|if|return" | head -70
+          echo "@@ CODE setBlockEntity"; javap -p -c -cp "$(cat /tmp/common.cp)" net.minecraft.world.level.chunk.LevelChunk | grep -A45 -E " (setBlockEntity|clearAllBlockEntities|addAndRegisterBlockEntity|registerAllBlockEntitiesAfterLevelLoad)\(" | grep -E "Method|\(" | head -60
+          echo "@@ CODE saveUnload"; javap -p -c -cp "$(cat /tmp/common.cp)" net.minecraft.server.level.ChunkMap | grep -A60 -E "scheduleUnload|lambda.scheduleUnload" | grep -E "Method" | head -40
+          for z in $(find ~/.gradle . -name '*.jar' 2>/dev/null); do unzip -l "$z" 2>/dev/null | grep -q 'assets/minecraft/models/item/handheld.json' && C=$z && break; done; echo "@@ CLIENT $C"
+          for f in assets/minecraft/models/item/handheld.json assets/minecraft/items/iron_pickaxe.json assets/minecraft/models/block/template_torch.json assets/minecraft/blockstates/chorus_plant.json assets/minecraft/blockstates/furnace.json assets/minecraft/models/block/orientable.json; do echo "@@ FILE $f"; unzip -p "$C" $f; done
+          unzip -l "$C" | grep -E "(blockstates|items)/(copper_bulb|firefly_bush|magma_block)" ; unzip -p "$C" assets/minecraft/models/block/firefly_bush_emissive.json
+          for z in $(find ~/.gradle . -name '*.jar' 2>/dev/null); do unzip -l "$z" 2>/dev/null | grep -q 'data/minecraft/recipe/furnace.json' && D=$z && break; done; echo "@@ DATA $D"
+          for f in data/minecraft/recipe/furnace.json data/minecraft/recipe/blast_furnace.json data/minecraft/loot_table/blocks/furnace.json data/minecraft/tags/item/coals.json; do echo "@@ FILE $f"; unzip -p "$D" $f; done; unzip -l "$D" | grep -iE "cooking|fuel|burn" | head -40

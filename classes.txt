@@ -1,0 +1,57 @@
+common net.minecraft.world.item.crafting.Recipe
+common net.minecraft.world.item.crafting.RecipeSerializer
+common net.minecraft.world.item.crafting.RecipeType
+common net.minecraft.world.item.crafting.RecipeInput
+common net.minecraft.world.item.crafting.RecipeManager
+common net.minecraft.world.item.crafting.RecipeManager$CachedCheck
+common net.minecraft.world.item.crafting.RecipeHolder
+common net.minecraft.world.item.crafting.RecipeBookCategories
+common net.minecraft.world.item.crafting.PlacementInfo
+common net.minecraft.world.item.crafting.Ingredient
+common net.minecraft.world.item.crafting.SingleItemRecipe
+common net.minecraft.world.item.crafting.SmithingTransformRecipe
+common net.minecraft.world.item.ItemStackTemplate
+common net.minecraft.server.level.ServerLevel (recipeAccess)
+common net.minecraft.world.level.block.entity.HopperBlockEntity
+common net.minecraft.world.level.block.entity.BlockEntity
+common net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket create
+common net.minecraft.core.component.DataComponentGetter
+common net.minecraft.core.component.DataComponentMap$Builder
+common net.minecraft.world.level.block.state.BlockBehaviour (ignal|Drops|Comparator|Analog|affectNeigh)
+common net.minecraft.world.level.Level (updateNeigh|sendBlock|addParticle|random|getRandom|playLocal)
+common net.minecraft.world.entity.Entity (Tag)
+common net.minecraft.world.entity.player.Player (Inventory|addItem|drop)
+common net.minecraft.world.entity.player.Inventory (placeItem|add)
+common net.minecraft.world.item.Item (use\(|InteractionResult|getName)
+common net.minecraft.world.item.Item$Properties (durab|stacks|component|repair)
+common net.minecraft.world.item.ItemStack (Damage|getHoverName|transmute|getItem\(|matches|getDisplay)
+common net.minecraft.core.component.DataComponents (ITEM_MODEL|DAMAGE|CONTAINER|LORE|TOOLTIP)
+common net.minecraft.client.renderer.blockentity.BlockEntityRenderer
+common net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+common net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context
+common net.minecraft.client.renderer.blockentity.BlockEntityRenderers
+common net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+common net.minecraft.client.renderer.item.ItemStackRenderState
+common net.minecraft.client.renderer.item.ItemModelResolver
+common net.minecraft.client.renderer.SubmitNodeCollector
+common net.minecraft.client.renderer.state.level.CameraRenderState
+common net.minecraft.client.renderer.state.CameraRenderState
+common net.minecraft.client.renderer.LevelRenderer (Light)
+common net.minecraft.client.renderer.LightTexture
+common net.minecraft.util.LightCoordsUtil
+common net.minecraft.client.renderer.texture.OverlayTexture NO_
+common com.mojang.blaze3d.vertex.PoseStack
+common com.mojang.math.Axis
+common net.minecraft.world.item.ItemDisplayContext
+common net.minecraft.sounds.SoundEvents (GRINDSTONE|ANVIL|PISTON|LAVA_|GRAVEL|DEEPSLATE_BR|SMITHING|FIRE_EXT|GLASS_BR|BLAZE|MACE|HEAVY|TRIAL|DECORATED|STONECUTTER|IRON_|ITEM_PICK|ARMOR_EQUIP|ITEM_BREAK|BUCKET_)
+common net.minecraft.core.particles.ParticleTypes (SMOKE|POOF|WHITE|CRIT|LAVA|ELECTRIC|DUST|CLOUD|GUST|SPARK)
+common net.minecraft.core.particles.ItemParticleOption
+common net.minecraft.world.level.block.entity.BaseContainerBlockEntity
+common net.minecraft.world.WorldlyContainer
+common net.minecraft.core.component.predicates.DataComponentPredicates zzz
+common net.minecraft.network.codec.StreamCodec (composite|unit|of\()
+common net.minecraft.network.codec.ByteBufCodecs (list|INT|VAR|idMapper|optional|collection|fromCodec)
+fabric net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry
+neoforge net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterRenderers
+neoforge net.neoforged.api.distmarker.Dist
+neoforge net.neoforged.fml.common.Mod

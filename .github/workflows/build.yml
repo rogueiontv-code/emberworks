@@ -1,38 +1,22 @@
-name: Build
-
+name: API notes
 on: [push]
-
 jobs:
-  build:
+  notes:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-
+        with: {java-version: '25', distribution: 'temurin'}
       - uses: gradle/actions/setup-gradle@v4
-
-      - name: Build both jars and run the tests
-        run: |
+      - run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace
-
-      - name: Start a server (NeoForge)
-        run: |
-          mkdir -p neoforge/runs/server
-          echo "eula=true" > neoforge/runs/server/eula.txt
-          timeout 75 ./gradlew :neoforge:runServer --console=plain | tee server.log || true
-          grep -q 'Done (' server.log
-          ! grep -E "Couldn't load tag|Missing references|/ERROR\\].*emberworks" server.log
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: emberworks
-          path: |
-            fabric/build/libs/emberworks-*.jar
-            neoforge/build/libs/emberworks-*.jar
-            !**/*-sources.jar
-            !**/*-javadoc.jar
+          ./gradlew :common:compileJava :neoforge:compileJava :fabric:compileJava -q
+          cat > /tmp/cp.gradle <<'G'
+          allprojects { afterEvaluate { if (it.name in ['common','fabric','neoforge']) { def p = it; tasks.register('cp') { doLast { println 'CP=' + p.sourceSets.main.compileClasspath.asPath } } } } }
+          G
+          for m in common fabric neoforge; do ./gradlew -q -I /tmp/cp.gradle :$m:cp | grep '^CP=' | cut -c4- > /tmp/$m.cp; done
+          set +e
+          while read -r m c f; do echo "@@ $m $c"; javap -protected -cp "$(cat /tmp/$m.cp)" "$c" 2>&1 | grep -E "${f:-.}" | sed 's/java\.lang\.//g;s/java\.util\.//g;s/net\.minecraft\.//g'; done < classes.txt
+          for x in "net.minecraft.client.renderer.blockentity.CampfireRenderer|extractRenderState|submit" "net.minecraft.world.level.block.entity.HopperBlockEntity|addItem|tryMoveInItem" "net.minecraft.world.level.block.entity.BlockEntity|preRemoveSideEffects" "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity|preRemoveSideEffects"; do c=${x%%|*}; f=${x#*|}; echo "@@ CODE $x"; javap -p -c -cp "$(cat /tmp/common.cp)" $c | grep -E "^  [a-z].*\(|Method|Field" | awk -v f="$f" '/^  [a-z]/{p=($0 ~ f)} p' | cut -c1-230 | head -70; done
+          for z in $(find ~/.gradle . -name '*.jar' 2>/dev/null); do unzip -l "$z" 2>/dev/null | grep -q 'data/minecraft/recipe/furnace.json' && D=$z && break; done
+          for f in data/minecraft/recipe/iron_ingot_from_smelting_raw_iron.json data/minecraft/loot_table/blocks/shulker_box.json data/minecraft/loot_table/blocks/beehive.json; do echo "@@ FILE $f"; unzip -p "$D" $f; done

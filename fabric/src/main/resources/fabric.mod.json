@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": ["${mod_author}"],
+  "contact": {
+    "homepage": "https://ionwiki.rogueion-tv.workers.dev"
+  },
+  "license": "${license}",
+  "icon": "assets/emberworks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.rogueion.emberworks.fabric.EmberworksFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
+  }
+}

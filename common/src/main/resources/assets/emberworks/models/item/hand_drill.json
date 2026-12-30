@@ -1,9 +1,9 @@
 {
   "gui_light": "side",
   "textures": {
-    "d": "emberworks:item/hand_drill",
+    "d": "emberworks:block/hand_drill",
     "g": "emberworks:block/conduit_glow_0",
-    "particle": "emberworks:item/hand_drill"
+    "particle": "emberworks:block/hand_drill"
   },
   "elements": [
     {

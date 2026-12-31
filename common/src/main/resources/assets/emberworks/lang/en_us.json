@@ -54,5 +54,19 @@
   "message.emberworks.units.fahrenheit": "Temperatures now show in °F",
   "tooltip.emberworks.thermometer.units": "Sneak and right-click the air to switch °F and °C",
   "tooltip.emberworks.lining.limit": "Safe up to %s (%s)",
-  "tooltip.emberworks.lining.how": "Right-click a machine to install"
+  "tooltip.emberworks.lining.how": "Right-click a machine to install",
+  "block.emberworks.small_quarry": "Small Quarry",
+  "block.emberworks.iron_stained_rock": "Iron-Stained Rock",
+  "block.emberworks.iron_deposit_core": "Iron Deposit Core",
+  "block.emberworks.copper_stained_rock": "Copper-Stained Rock",
+  "block.emberworks.copper_deposit_core": "Copper Deposit Core",
+  "block.emberworks.gold_stained_rock": "Gold-Stained Rock",
+  "block.emberworks.gold_deposit_core": "Gold Deposit Core",
+  "message.emberworks.quarry.digging": "Digging at Y %s",
+  "message.emberworks.quarry.deposit": "On a rich deposit: %s, %s taken",
+  "message.emberworks.quarry.deposit_slow": "On a worn deposit, half speed: %s, %s taken",
+  "message.emberworks.quarry.full": "Storage is full",
+  "message.emberworks.quarry.bedrock": "Reached the bottom",
+  "message.emberworks.quarry.ores": "Ores only",
+  "message.emberworks.quarry.everything": "Keeping everything"
 }

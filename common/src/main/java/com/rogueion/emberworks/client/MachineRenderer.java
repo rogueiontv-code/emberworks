@@ -2,7 +2,6 @@ package com.rogueion.emberworks.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.rogueion.emberworks.Emberworks;
 import com.rogueion.emberworks.block.HeatBlock;
 import com.rogueion.emberworks.machine.MachineBlock;
 import com.rogueion.emberworks.machine.MachineBlockEntity;
@@ -15,12 +14,8 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -33,8 +28,6 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         float turn;
         float movement;
     }
-
-    private static final float PIXEL = 1 / 16F;
 
     private final ItemModelResolver models;
 
@@ -60,15 +53,8 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
             case SMELTER -> "smelter_crucible_" + machine.getBlockState().getValue(HeatBlock.GLOW);
         };
         Level level = machine.getLevel();
-        models.updateForTopItem(state.part, part(part), ItemDisplayContext.NONE, level, null, 0);
+        models.updateForTopItem(state.part, PartModels.part(part), ItemDisplayContext.NONE, level, null, 0);
         models.updateForTopItem(state.item, machine.getItem(MachineBlockEntity.FIRST_INPUT), ItemDisplayContext.FIXED, level, null, 0);
-    }
-
-    /** Moving parts are ordinary models that are shown through an item. */
-    private static ItemStack part(String name) {
-        ItemStack stack = new ItemStack(Items.STICK);
-        stack.set(DataComponents.ITEM_MODEL, Emberworks.id("part/" + name));
-        return stack;
     }
 
     @Override
@@ -89,11 +75,11 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         for (int side = 0; side < 2; side++) {
             pose.pushPose();
             pose.rotateDegrees(Axis.YP, side * 180);
-            pose.translate(bite * 1.1F * PIXEL, 0, 0);
+            pose.translate(bite * 1.1F * PartModels.PIXEL, 0, 0);
             draw(state.part, state, pose, nodes);
             pose.popPose();
         }
-        pose.translate(0, 6.2F * PIXEL - bite * 0.6F * PIXEL, 0);
+        pose.translate(0, 6.2F * PartModels.PIXEL - bite * 0.6F * PartModels.PIXEL, 0);
         pose.rotateDegrees(Axis.YP, 90);
         pose.scale(0.42F, 0.42F, 0.42F);
         draw(state.item, state, pose, nodes);
@@ -104,11 +90,11 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         float t = state.movement;
         float down = t < 0.2F ? 25 * t * t : t < 0.35F ? 1 : 1 - (t - 0.35F) / 0.65F;
         pose.pushPose();
-        pose.translate(0, (2.3F - 3.1F * down) * PIXEL, 0);
+        pose.translate(0, (2.3F - 3.1F * down) * PartModels.PIXEL, 0);
         draw(state.part, state, pose, nodes);
         pose.popPose();
 
-        pose.translate(0, -1.75F * PIXEL, -0.5F * PIXEL);
+        pose.translate(0, -1.75F * PartModels.PIXEL, -0.5F * PartModels.PIXEL);
         pose.rotateDegrees(Axis.XP, 90);
         pose.scale(0.42F, 0.42F, 0.42F);
         draw(state.item, state, pose, nodes);
@@ -118,19 +104,19 @@ public class MachineRenderer implements BlockEntityRenderer<MachineBlockEntity, 
         // Tips forward to pour at the end of each batch.
         float t = state.movement;
         float tip = t < 0.6F ? 0 : Mth.sin((t - 0.6F) / 0.4F * Mth.PI);
-        float pivot = 5.4F * PIXEL;
+        float pivot = 5.4F * PartModels.PIXEL;
         pose.translate(0, pivot, 0);
         pose.rotateDegrees(Axis.XP, -32 * tip);
         pose.translate(0, -pivot, 0);
         draw(state.part, state, pose, nodes);
 
-        pose.translate(0, 6.9F * PIXEL, 0);
+        pose.translate(0, 6.9F * PartModels.PIXEL, 0);
         pose.rotateDegrees(Axis.XP, 90);
         pose.scale(0.38F, 0.38F, 0.38F);
         draw(state.item, state, pose, nodes);
     }
 
     private static void draw(ItemStackRenderState model, State state, PoseStack pose, SubmitNodeCollector nodes) {
-        if (!model.isEmpty()) model.submit(pose, nodes, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        PartModels.draw(model, state.lightCoords, pose, nodes);
     }
 }

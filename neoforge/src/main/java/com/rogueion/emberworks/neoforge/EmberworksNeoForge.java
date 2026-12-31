@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 import com.rogueion.emberworks.Emberworks;
 import com.rogueion.emberworks.registry.ModBlocks;
 import com.rogueion.emberworks.registry.ModComponents;
+import com.rogueion.emberworks.registry.ModFeatures;
 import com.rogueion.emberworks.registry.ModItems;
 import com.rogueion.emberworks.registry.ModRecipes;
 import com.rogueion.emberworks.registry.Registrar;
@@ -32,6 +33,7 @@ public class EmberworksNeoForge {
             into(event, Registries.ITEM, ModItems::register);
             into(event, Registries.RECIPE_TYPE, ModRecipes::registerTypes);
             into(event, Registries.RECIPE_SERIALIZER, ModRecipes::registerSerializers);
+            into(event, Registries.FEATURE_TYPE, ModFeatures::register);
             into(event, Registries.CREATIVE_MODE_TAB, ModItems::registerTab);
         });
 

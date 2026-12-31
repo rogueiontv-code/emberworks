@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "emberworks:block/copper_deposit_core"
+    }
+  }
+}

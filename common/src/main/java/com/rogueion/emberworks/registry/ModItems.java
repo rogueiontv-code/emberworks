@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.rogueion.emberworks.deposit.Ore;
 import com.rogueion.emberworks.heat.Lining;
 import com.rogueion.emberworks.item.HandDrillItem;
 import com.rogueion.emberworks.item.ThermometerItem;
@@ -31,6 +32,10 @@ public final class ModItems {
     public static Item HEAT_VENT;
     public static final Map<MachineKind, Item> MACHINES = new EnumMap<>(MachineKind.class);
 
+    public static Item SMALL_QUARRY;
+    public static final Map<Ore, Item> STAINED_ROCK = new EnumMap<>(Ore.class);
+    public static final Map<Ore, Item> DEPOSIT_CORES = new EnumMap<>(Ore.class);
+
     public static final Map<Lining, Item> LININGS = new EnumMap<>(Lining.class);
     public static final Map<Lining, Item> CRACKED_LININGS = new EnumMap<>(Lining.class);
     /** By metal: "copper", "iron" and "gold". */
@@ -52,6 +57,12 @@ public final class ModItems {
         for (MachineKind kind : MachineKind.values()) {
             MACHINES.put(kind, registrar.add(kind.id(), key -> new MachineBlockItem(ModBlocks.MACHINES.get(kind),
                     new Item.Properties().setId(key).useBlockDescriptionPrefix())));
+        }
+        SMALL_QUARRY = registrar.add("small_quarry", key -> new MachineBlockItem(ModBlocks.SMALL_QUARRY,
+                new Item.Properties().setId(key).useBlockDescriptionPrefix()));
+        for (Ore ore : Ore.values()) {
+            STAINED_ROCK.put(ore, block(registrar, ore.getSerializedName() + "_stained_rock", ModBlocks.STAINED_ROCK.get(ore)));
+            DEPOSIT_CORES.put(ore, block(registrar, ore.getSerializedName() + "_deposit_core", ModBlocks.DEPOSIT_CORES.get(ore)));
         }
         for (Lining lining : Lining.values()) {
             LININGS.put(lining, registrar.add(lining.id() + "_lining", key -> new LiningItem(lining, new Item.Properties().setId(key))));
@@ -75,10 +86,11 @@ public final class ModItems {
         List<ItemStack> items = new ArrayList<>();
         for (Item item : List.of(FIREBOX, COPPER_CONDUIT, HEAT_VENT)) items.add(new ItemStack(item));
         for (Item item : MACHINES.values()) items.add(new ItemStack(item));
+        items.add(new ItemStack(SMALL_QUARRY));
         items.add(new ItemStack(THERMOMETER));
         items.add(HandDrillItem.setCharge(new ItemStack(HAND_DRILL), HandDrillItem.FULL_CHARGE));
         items.add(new ItemStack(HAND_DRILL));
-        for (Map<?, Item> group : List.of(LININGS, CRACKED_LININGS, CRUSHED_ORES, PLATES)) {
+        for (Map<?, Item> group : List.of(LININGS, CRACKED_LININGS, CRUSHED_ORES, PLATES, STAINED_ROCK, DEPOSIT_CORES)) {
             for (Item item : group.values()) items.add(new ItemStack(item));
         }
         return items;

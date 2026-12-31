@@ -5,6 +5,10 @@
     "emberworks:heat_vent",
     "emberworks:crusher",
     "emberworks:smelter",
-    "emberworks:press"
+    "emberworks:press",
+    "emberworks:small_quarry",
+    "emberworks:iron_stained_rock",
+    "emberworks:copper_stained_rock",
+    "emberworks:gold_stained_rock"
   ]
 }

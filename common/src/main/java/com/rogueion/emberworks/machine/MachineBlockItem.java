@@ -22,6 +22,6 @@ public class MachineBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, display, lines, flag);
         InstalledLining lining = stack.getOrDefault(ModComponents.LINING, InstalledLining.NEW_COPPER);
-        lines.accept(MachineBlockEntity.describe(lining).withStyle(ChatFormatting.GRAY));
+        lines.accept(HeatMachineBlockEntity.describe(lining).withStyle(ChatFormatting.GRAY));
     }
 }

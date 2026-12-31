@@ -1,0 +1,123 @@
+{
+  "textures": {
+    "s": "emberworks:block/conduit_collar",
+    "t": "emberworks:block/machine_teeth",
+    "particle": "emberworks:block/firebox_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        6.6,
+        0,
+        6.6
+      ],
+      "to": [
+        9.4,
+        16,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            0,
+            9.4,
+            16
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            0,
+            9.4,
+            16
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            6.6,
+            0,
+            9.4,
+            16
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            0,
+            9.4,
+            16
+          ],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "from": [
+        7.2,
+        0,
+        6.2
+      ],
+      "to": [
+        8.8,
+        16,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            16
+          ],
+          "texture": "#s"
+        },
+        "south": {
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            16
+          ],
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        6.2,
+        0,
+        7.2
+      ],
+      "to": [
+        9.8,
+        16,
+        8.8
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            16
+          ],
+          "texture": "#s"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            0,
+            8.8,
+            16
+          ],
+          "texture": "#s"
+        }
+      }
+    }
+  ]
+}

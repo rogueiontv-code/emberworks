@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 
 import com.rogueion.emberworks.heat.HeatNetwork;
 import com.rogueion.emberworks.heat.TemperatureUnit;
-import com.rogueion.emberworks.machine.MachineBlockEntity;
+import com.rogueion.emberworks.machine.HeatMachineBlockEntity;
 import com.rogueion.emberworks.world.HeatHolder;
 import com.rogueion.emberworks.world.PlayerUnits;
 import net.minecraft.ChatFormatting;
@@ -34,7 +34,7 @@ public class ThermometerItem extends Item {
 
         if (!context.getLevel().isClientSide() && context.getPlayer() != null) {
             TemperatureUnit unit = PlayerUnits.of(context.getPlayer());
-            context.getPlayer().sendOverlayMessage(block instanceof MachineBlockEntity machine ? machine.describe(unit) : describe(block, unit));
+            context.getPlayer().sendOverlayMessage(block instanceof HeatMachineBlockEntity machine ? machine.describe(unit) : describe(block, unit));
             context.getLevel().playSound(null, context.getClickedPos(), SoundEvents.COMPARATOR_CLICK, SoundSource.PLAYERS, 0.4F, 1.6F);
         }
         return InteractionResult.SUCCESS;

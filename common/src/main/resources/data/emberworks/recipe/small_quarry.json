@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IDI",
+    "PLP",
+    "I I"
+  ],
+  "key": {
+    "I": "emberworks:iron_plate",
+    "D": "minecraft:diamond",
+    "P": "minecraft:piston",
+    "L": "emberworks:copper_lining"
+  },
+  "result": {
+    "id": "emberworks:small_quarry",
+    "count": 1
+  }
+}

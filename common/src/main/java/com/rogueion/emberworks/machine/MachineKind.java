@@ -2,7 +2,6 @@ package com.rogueion.emberworks.machine;
 
 import java.util.Locale;
 
-import com.rogueion.emberworks.heat.HeatBand;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -32,9 +31,9 @@ public enum MachineKind {
         return recipes;
     }
 
-    /** HU used in one tick of work in this band. */
-    public double heatUse(HeatBand band) {
-        return heatUse * band.heatUse();
+    /** HU used in one tick of work when Warm. */
+    public double heatUse() {
+        return heatUse;
     }
 
     /** Ticks of work for one full movement: a bite, a pour or a slam. */

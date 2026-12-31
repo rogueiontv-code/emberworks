@@ -5,6 +5,13 @@
   "name": "Emberworks Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["com.rogueion.emberworks.test.EmberworksTests", "com.rogueion.emberworks.test.MachineTests", "com.rogueion.emberworks.test.QuarryTests"]
+    "fabric-gametest": [
+      "com.rogueion.emberworks.test.EmberworksTests",
+      "com.rogueion.emberworks.test.MachineTests",
+      "com.rogueion.emberworks.test.QuarryTests"
+    ],
+    "fabric-client-gametest": [
+      "com.rogueion.emberworks.test.Preview"
+    ]
   }
 }

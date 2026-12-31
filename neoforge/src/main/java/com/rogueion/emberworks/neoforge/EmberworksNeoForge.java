@@ -37,6 +37,7 @@ public class EmberworksNeoForge {
             into(event, Registries.CREATIVE_MODE_TAB, ModItems::registerTab);
         });
 
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> com.rogueion.emberworks.deposit.SiteCheck.run(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> HeatManager.tickAll(event.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> HeatManager.clear());
     }

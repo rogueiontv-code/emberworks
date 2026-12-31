@@ -12,6 +12,7 @@
   "icon": "assets/emberworks/icon.png",
   "environment": "*",
   "entrypoints": {
+    "client": ["com.rogueion.emberworks.fabric.EmberworksFabricClient"],
     "main": ["com.rogueion.emberworks.fabric.EmberworksFabric"]
   },
   "depends": {

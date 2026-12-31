@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:iron_bars",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "emberworks:heat_vent",
+    "count": 1
+  }
+}

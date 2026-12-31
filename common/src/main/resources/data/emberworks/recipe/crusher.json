@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FPF",
+    "ILI",
+    "III"
+  ],
+  "key": {
+    "F": "minecraft:flint",
+    "P": "minecraft:piston",
+    "I": "minecraft:iron_ingot",
+    "L": "emberworks:copper_lining"
+  },
+  "result": {
+    "id": "emberworks:crusher",
+    "count": 1
+  }
+}

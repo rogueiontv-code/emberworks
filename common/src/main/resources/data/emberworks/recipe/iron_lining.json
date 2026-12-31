@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MCM",
+    " M "
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "C": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "emberworks:iron_lining",
+    "count": 1
+  }
+}

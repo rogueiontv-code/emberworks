@@ -4,6 +4,7 @@ import com.rogueion.emberworks.Emberworks;
 import com.rogueion.emberworks.registry.ModBlocks;
 import com.rogueion.emberworks.registry.ModComponents;
 import com.rogueion.emberworks.registry.ModItems;
+import com.rogueion.emberworks.registry.ModRecipes;
 import com.rogueion.emberworks.registry.Registrar;
 import com.rogueion.emberworks.world.HeatManager;
 import net.fabricmc.api.ModInitializer;
@@ -21,13 +22,15 @@ public class EmberworksFabric implements ModInitializer {
         ModBlocks.register(into(BuiltInRegistries.BLOCK));
         ModBlocks.registerEntities(into(BuiltInRegistries.BLOCK_ENTITY_TYPE));
         ModItems.register(into(BuiltInRegistries.ITEM));
+        ModRecipes.registerTypes(into(BuiltInRegistries.RECIPE_TYPE));
+        ModRecipes.registerSerializers(into(BuiltInRegistries.RECIPE_SERIALIZER));
         ModItems.registerTab(into(BuiltInRegistries.CREATIVE_MODE_TAB));
 
         ServerTickEvents.END_SERVER_TICK.register(HeatManager::tickAll);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> HeatManager.clear());
     }
 
-    private static <T> Registrar<T> into(Registry<T> registry) {
+    static <T> Registrar<T> into(Registry<T> registry) {
         return new Registrar<>(registry.key(), (key, value) -> Registry.register(registry, key, value));
     }
 }

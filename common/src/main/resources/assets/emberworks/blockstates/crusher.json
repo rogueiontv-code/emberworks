@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "alert=false,facing=north,glow=0": {
+      "model": "emberworks:block/crusher_0"
+    },
+    "alert=true,facing=north,glow=0": {
+      "model": "emberworks:block/crusher_alert"
+    },
+    "alert=false,facing=north,glow=1": {
+      "model": "emberworks:block/crusher_1"
+    },
+    "alert=true,facing=north,glow=1": {
+      "model": "emberworks:block/crusher_alert"
+    },
+    "alert=false,facing=north,glow=2": {
+      "model": "emberworks:block/crusher_2"
+    },
+    "alert=true,facing=north,glow=2": {
+      "model": "emberworks:block/crusher_alert"
+    },
+    "alert=false,facing=north,glow=3": {
+      "model": "emberworks:block/crusher_3"
+    },
+    "alert=true,facing=north,glow=3": {
+      "model": "emberworks:block/crusher_alert"
+    },
+    "alert=false,facing=east,glow=0": {
+      "model": "emberworks:block/crusher_0",
+      "y": 90
+    },
+    "alert=true,facing=east,glow=0": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 90
+    },
+    "alert=false,facing=east,glow=1": {
+      "model": "emberworks:block/crusher_1",
+      "y": 90
+    },
+    "alert=true,facing=east,glow=1": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 90
+    },
+    "alert=false,facing=east,glow=2": {
+      "model": "emberworks:block/crusher_2",
+      "y": 90
+    },
+    "alert=true,facing=east,glow=2": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 90
+    },
+    "alert=false,facing=east,glow=3": {
+      "model": "emberworks:block/crusher_3",
+      "y": 90
+    },
+    "alert=true,facing=east,glow=3": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 90
+    },
+    "alert=false,facing=south,glow=0": {
+      "model": "emberworks:block/crusher_0",
+      "y": 180
+    },
+    "alert=true,facing=south,glow=0": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 180
+    },
+    "alert=false,facing=south,glow=1": {
+      "model": "emberworks:block/crusher_1",
+      "y": 180
+    },
+    "alert=true,facing=south,glow=1": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 180
+    },
+    "alert=false,facing=south,glow=2": {
+      "model": "emberworks:block/crusher_2",
+      "y": 180
+    },
+    "alert=true,facing=south,glow=2": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 180
+    },
+    "alert=false,facing=south,glow=3": {
+      "model": "emberworks:block/crusher_3",
+      "y": 180
+    },
+    "alert=true,facing=south,glow=3": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 180
+    },
+    "alert=false,facing=west,glow=0": {
+      "model": "emberworks:block/crusher_0",
+      "y": 270
+    },
+    "alert=true,facing=west,glow=0": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 270
+    },
+    "alert=false,facing=west,glow=1": {
+      "model": "emberworks:block/crusher_1",
+      "y": 270
+    },
+    "alert=true,facing=west,glow=1": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 270
+    },
+    "alert=false,facing=west,glow=2": {
+      "model": "emberworks:block/crusher_2",
+      "y": 270
+    },
+    "alert=true,facing=west,glow=2": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 270
+    },
+    "alert=false,facing=west,glow=3": {
+      "model": "emberworks:block/crusher_3",
+      "y": 270
+    },
+    "alert=true,facing=west,glow=3": {
+      "model": "emberworks:block/crusher_alert",
+      "y": 270
+    }
+  }
+}

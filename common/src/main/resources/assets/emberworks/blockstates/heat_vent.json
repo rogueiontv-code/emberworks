@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "emberworks:block/heat_vent"
+    },
+    "lit=true": {
+      "model": "emberworks:block/heat_vent_open"
+    }
+  }
+}

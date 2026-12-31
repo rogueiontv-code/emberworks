@@ -1,6 +1,10 @@
 {
   "values": [
     "emberworks:firebox",
-    "emberworks:copper_conduit"
+    "emberworks:copper_conduit",
+    "emberworks:heat_vent",
+    "emberworks:crusher",
+    "emberworks:smelter",
+    "emberworks:press"
   ]
 }

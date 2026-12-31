@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "LI ",
+    "SSS"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "L": "emberworks:copper_lining",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "emberworks:press",
+    "count": 1
+  }
+}

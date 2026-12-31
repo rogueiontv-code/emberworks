@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MCM",
+    " M "
+  ],
+  "key": {
+    "M": "minecraft:diamond",
+    "C": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "emberworks:diamond_lining",
+    "count": 1
+  }
+}

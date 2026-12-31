@@ -6,9 +6,9 @@ import java.util.function.Consumer;
 import com.rogueion.emberworks.block.ConduitBlock;
 import com.rogueion.emberworks.heat.HeatBand;
 import com.rogueion.emberworks.heat.HeatNetwork;
-import com.rogueion.emberworks.heat.TemperatureUnit;
 import com.rogueion.emberworks.registry.ModComponents;
 import com.rogueion.emberworks.world.HeatManager;
+import com.rogueion.emberworks.world.PlayerUnits;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -134,7 +134,7 @@ public class HandDrillItem extends Item {
         }
         if (state.getValue(ConduitBlock.GLOW) == HeatBand.COLD.ordinal()) {
             if (!context.getLevel().isClientSide()) {
-                player.sendOverlayMessage(Component.translatable("message.emberworks.drill.cold", TemperatureUnit.FAHRENHEIT.format(MIN_TEMPERATURE)));
+                player.sendOverlayMessage(Component.translatable("message.emberworks.drill.cold", PlayerUnits.of(player).format(MIN_TEMPERATURE)));
             }
             return InteractionResult.FAIL;
         }

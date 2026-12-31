@@ -6,6 +6,7 @@ import com.rogueion.emberworks.Emberworks;
 import com.rogueion.emberworks.registry.ModBlocks;
 import com.rogueion.emberworks.registry.ModComponents;
 import com.rogueion.emberworks.registry.ModItems;
+import com.rogueion.emberworks.registry.ModRecipes;
 import com.rogueion.emberworks.registry.Registrar;
 import com.rogueion.emberworks.world.HeatManager;
 import net.minecraft.core.Registry;
@@ -29,6 +30,8 @@ public class EmberworksNeoForge {
             into(event, Registries.BLOCK, ModBlocks::register);
             into(event, Registries.BLOCK_ENTITY_TYPE, ModBlocks::registerEntities);
             into(event, Registries.ITEM, ModItems::register);
+            into(event, Registries.RECIPE_TYPE, ModRecipes::registerTypes);
+            into(event, Registries.RECIPE_SERIALIZER, ModRecipes::registerSerializers);
             into(event, Registries.CREATIVE_MODE_TAB, ModItems::registerTab);
         });
 
@@ -36,7 +39,7 @@ public class EmberworksNeoForge {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> HeatManager.clear());
     }
 
-    private static <T> void into(RegisterEvent event, ResourceKey<? extends Registry<T>> registry, Consumer<Registrar<T>> content) {
+    static <T> void into(RegisterEvent event, ResourceKey<? extends Registry<T>> registry, Consumer<Registrar<T>> content) {
         event.register(registry, helper -> content.accept(new Registrar<>(registry, (key, value) -> helper.register(key, value))));
     }
 }

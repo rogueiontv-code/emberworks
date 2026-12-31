@@ -282,7 +282,7 @@ public class EmberworksTests {
     }
 
     /** A player just north of the target, holding the item and looking right at it. */
-    private static ServerPlayer player(GameTestHelper helper, ItemStack held, BlockPos target) {
+    static ServerPlayer player(GameTestHelper helper, ItemStack held, BlockPos target) {
         ServerPlayer player = FakePlayer.get(helper.getLevel(),
                 new GameProfile(UUID.nameUUIDFromBytes(target.toShortString().concat(helper.absolutePos(target).toShortString()).getBytes()), "Tester"));
         Vec3 center = Vec3.atCenterOf(helper.absolutePos(target));
@@ -297,7 +297,7 @@ public class EmberworksTests {
         return player;
     }
 
-    private static InteractionResult click(GameTestHelper helper, ServerPlayer player, BlockPos target) {
+    static InteractionResult click(GameTestHelper helper, ServerPlayer player, BlockPos target) {
         BlockPos pos = helper.absolutePos(target);
         return player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));

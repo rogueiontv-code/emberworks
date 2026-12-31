@@ -12,6 +12,7 @@ public final class HeatNode {
     private final boolean conduit;
     private double temperature = HeatNetwork.AMBIENT;
     private HeatManager manager;
+    private boolean cutOff;
 
     private HeatNode(BlockEntity owner, boolean conduit) {
         this.owner = owner;
@@ -31,6 +32,16 @@ public final class HeatNode {
         if (manager != null || !(owner.getLevel() instanceof ServerLevel level)) return;
         manager = HeatManager.of(level);
         manager.add(owner.getBlockPos(), this, conduit, temperature);
+        if (cutOff) manager.cutOff(owner.getBlockPos());
+    }
+
+    /** Leaves the network and cools down, but stays in the world. For machines with a cracked lining. */
+    public void setCutOff(boolean cutOff) {
+        if (this.cutOff == cutOff) return;
+        this.cutOff = cutOff;
+        if (manager == null) return;
+        if (cutOff) manager.cutOff(owner.getBlockPos());
+        else manager.reconnect(owner.getBlockPos());
     }
 
     public void leave() {

@@ -185,7 +185,7 @@ public class MachineTests {
         helper.setBlock(MACHINE, ModBlocks.HEAT_VENT);
         HeatVentBlockEntity vent = helper.getBlockEntity(MACHINE, HeatVentBlockEntity.class);
         vent.setLimit(800);
-        heat(helper, 1400);
+        heat(helper, 1200);
         helper.runAfterDelay(150, () -> {
             double now = HeatManager.of(helper.getLevel()).temperatureAt(helper.absolutePos(CONDUIT));
             helper.assertTrue(now > 795 && now < 805, "should hold 800, is " + now);

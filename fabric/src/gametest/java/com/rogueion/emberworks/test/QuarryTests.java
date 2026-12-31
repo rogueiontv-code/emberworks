@@ -43,6 +43,7 @@ public class QuarryTests {
             new RichDepositFeature(false, Optional.of(ore)).place(level, level.getChunkSource().getGenerator(), level.getRandom(), ground.above());
 
             helper.assertTrue(level.getBlockState(ground).is(ModBlocks.STAINED_ROCK.get(ore)), "stained rock on the surface, got " + level.getBlockState(ground));
+            helper.assertTrue(level.getBlockState(ground.above(3)).is(ModBlocks.STAINED_ROCK.get(ore)), "a peak right above the core");
             int depth = 0;
             int ores = 0;
             for (int down = 1; down <= 19; down++) {
@@ -53,7 +54,7 @@ public class QuarryTests {
                 if (level.getBlockState(pos).is(ore.block(100))) ores++;
             }
             helper.assertTrue(ores > 10, "real ore around the core, got " + ores);
-            for (BlockPos pos : BlockPos.betweenClosed(ground.offset(-5, -19, -5), ground.offset(5, 3, 5))) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            for (BlockPos pos : BlockPos.betweenClosed(ground.offset(-5, -19, -5), ground.offset(5, 6, 5))) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
         }
         helper.succeed();
     }

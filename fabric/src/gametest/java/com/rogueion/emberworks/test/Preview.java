@@ -41,38 +41,14 @@ public class Preview implements FabricClientGameTest {
             server.runCommand("tp @a " + (x + 9) + " " + (top + 9) + " " + (z + 9) + " 135 38");
             context.waitTicks(400);
             context.takeScreenshot("natural");
-            // Cut the hill open to see the seam and the core.
-            server.runOnServer(s -> {
-                var level = s.overworld();
-                for (BlockPos p : BlockPos.betweenClosed(x - 8, core.getY() - 6, z + 1, x + 8, top + 6, z + 16)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-            });
-            server.runCommand("tp @a " + x + " " + (core.getY() + 5) + " " + (z + 15) + " 180 8");
-            context.waitTicks(120);
-            context.takeScreenshot("cut");
-            // The shaft, already dug, with the quarry on top.
-            server.runOnServer(s -> {
-                var level = s.overworld();
-                for (BlockPos p : BlockPos.betweenClosed(x - 4, core.getY() + 1, z - 4, x + 4, top + 5, z + 4)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-                BlockPos q = new BlockPos(x, top, z);
-                for (int i = -4; i <= 4; i++) level.setBlockAndUpdate(q.offset(i, 0, 1), Blocks.DEEPSLATE_TILES.defaultBlockState());
-                level.setBlockAndUpdate(q, ModBlocks.SMALL_QUARRY.defaultBlockState());
-                level.setBlockAndUpdate(q.west(), ModBlocks.COPPER_CONDUIT.defaultBlockState());
-                level.setBlockAndUpdate(q.west(2), ModBlocks.FIREBOX.defaultBlockState());
-                level.setBlockAndUpdate(q.east(), Blocks.CHEST.defaultBlockState());
-            });
-            server.runCommand("data merge block " + (x - 2) + " " + top + " " + z + " {target:1200,Items:[{Slot:0b,id:\"minecraft:coal_block\",count:9}]}");
-            context.waitTicks(5);
-            server.runOnServer(s -> HeatManager.of(s.overworld()).networkAt(new BlockPos(x - 1, top, z)).heatTo(1300, 1e9));
-            server.runCommand("tp @a " + (x + 1) + " " + (core.getY() + 7) + " " + (z + 14) + " 175 8");
-            context.waitTicks(400);
-            context.takeScreenshot("quarry");
-            server.runCommand("tp @a " + (x + 5) + " " + (core.getY() + 4) + " " + (z + 7) + " 142 28");
-            context.waitTicks(60);
-            context.takeScreenshot("head");
-            server.runCommand("tp @a " + (x + 4) + " " + (top + 1) + " " + (z - 4) + " 30 28");
-            context.waitTicks(60);
-            context.takeScreenshot("top");
-            server.runCommand("data get block " + x + " " + top + " " + z);
+            int n = 0;
+            for (BlockPos site : SiteCheck.all) {
+                server.runOnServer(s -> top = s.overworld().getHeight(Heightmap.Types.WORLD_SURFACE, site.getX(), site.getZ()));
+                server.runCommand("tp @a " + (site.getX() + 14) + " " + (top + 6) + " " + (site.getZ() + 14) + " 135 22");
+                context.waitTicks(260);
+                context.takeScreenshot("site" + n);
+                if (++n == 7) break;
+            }
         }
     }
 }

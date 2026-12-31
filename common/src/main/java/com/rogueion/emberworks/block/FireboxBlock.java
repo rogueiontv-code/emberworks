@@ -1,6 +1,7 @@
 package com.rogueion.emberworks.block;
 
 import com.rogueion.emberworks.registry.ModBlocks;
+import com.rogueion.emberworks.world.PlayerUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -69,7 +70,7 @@ public class FireboxBlock extends BaseEntityBlock implements HeatBlock {
             if (firebox.addFuel(stack, player)) {
                 level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 0.8F);
             }
-            player.sendOverlayMessage(firebox.describe());
+            player.sendOverlayMessage(firebox.describe(PlayerUnits.of(player)));
         }
         return InteractionResult.SUCCESS;
     }
@@ -77,10 +78,10 @@ public class FireboxBlock extends BaseEntityBlock implements HeatBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FireboxBlockEntity firebox) {
-            firebox.changeTarget(player.isShiftKeyDown() ? -1 : 1);
+            firebox.turnDial(!player.isShiftKeyDown(), PlayerUnits.of(player));
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.4F,
                     0.6F + firebox.target() / 2000F);
-            player.sendOverlayMessage(firebox.describe());
+            player.sendOverlayMessage(firebox.describe(PlayerUnits.of(player)));
         }
         return InteractionResult.SUCCESS;
     }

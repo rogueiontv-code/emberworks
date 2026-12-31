@@ -10,7 +10,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import com.rogueion.emberworks.block.ConduitBlock;
+import com.rogueion.emberworks.block.HeatBlock;
+import com.rogueion.emberworks.heat.HeatBand;
 import com.rogueion.emberworks.heat.HeatGrid;
 import com.rogueion.emberworks.heat.HeatNetwork;
 import net.minecraft.core.BlockPos;
@@ -39,7 +40,10 @@ public final class HeatManager {
 
     private HeatManager(ServerLevel level) {
         this.level = level;
-        this.grid = new HeatGrid(HeatManager::neighbors, network -> glowQueue.addAll(network.conduits()));
+        this.grid = new HeatGrid(HeatManager::neighbors, network -> {
+            glowQueue.addAll(network.conduits());
+            glowQueue.addAll(network.devices());
+        });
     }
 
     public static HeatManager of(ServerLevel level) {
@@ -71,17 +75,35 @@ public final class HeatManager {
         if (nodes.put(key, node) != null) leaving.add(key);
         removeLeaving();
 
-        if (conduit) {
-            grid.addConduit(key, temperature);
-            glowQueue.add(key);
-        } else {
-            grid.addDevice(key, temperature);
-        }
+        if (conduit) grid.addConduit(key, temperature);
+        else grid.addDevice(key, temperature);
+        glowAround(key);
     }
 
     /** Broken blocks and unloading chunks wait a moment, so a whole chunk leaves its networks in one go. */
     void remove(BlockPos pos, HeatNode node) {
-        if (nodes.remove(pos.asLong(), node)) leaving.add(pos.asLong());
+        if (!nodes.remove(pos.asLong(), node)) return;
+        leaving.add(pos.asLong());
+        glowAround(pos.asLong());
+    }
+
+    /** Takes a cracked machine off its network until {@link #reconnect}. */
+    void cutOff(BlockPos pos) {
+        removeLeaving();
+        grid.cutOff(pos.asLong());
+        glowQueue.add(pos.asLong());
+    }
+
+    void reconnect(BlockPos pos) {
+        removeLeaving();
+        grid.addDevice(pos.asLong(), grid.temperatureAt(pos.asLong()));
+        glowQueue.add(pos.asLong());
+    }
+
+    /** A machine beside a conduit that came or went may have changed networks too. */
+    private void glowAround(long key) {
+        glowQueue.add(key);
+        for (long side : neighbors(key)) glowQueue.add(side);
     }
 
     private void removeLeaving() {
@@ -102,14 +124,14 @@ public final class HeatManager {
         for (int i = 0; i < GLOW_UPDATES_PER_TICK && queue.hasNext(); ) {
             long key = queue.next();
             queue.remove();
-            HeatNetwork network = grid.networkAt(key);
             BlockPos pos = BlockPos.of(key);
-            if (network == null || !level.isLoaded(pos)) continue;
+            if (!nodes.containsKey(key) || !level.isLoaded(pos)) continue;
 
             BlockState state = level.getBlockState(pos);
-            int glow = network.band().ordinal();
-            if (!(state.getBlock() instanceof ConduitBlock) || state.getValue(ConduitBlock.GLOW) == glow) continue;
-            level.setBlock(pos, state.setValue(ConduitBlock.GLOW, glow), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            HeatNetwork network = grid.networkAt(key);
+            int glow = (network == null ? HeatBand.COLD : network.band()).ordinal();
+            if (!state.hasProperty(HeatBlock.GLOW) || state.getValue(HeatBlock.GLOW) == glow) continue;
+            level.setBlock(pos, state.setValue(HeatBlock.GLOW, glow), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             i++;
         }
     }

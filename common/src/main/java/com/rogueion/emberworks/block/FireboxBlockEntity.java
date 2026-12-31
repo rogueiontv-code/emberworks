@@ -1,6 +1,7 @@
 package com.rogueion.emberworks.block;
 
 import com.rogueion.emberworks.heat.HeatNetwork;
+import com.rogueion.emberworks.heat.TemperatureDial;
 import com.rogueion.emberworks.heat.TemperatureUnit;
 import com.rogueion.emberworks.registry.ModBlocks;
 import com.rogueion.emberworks.world.HeatHolder;
@@ -27,9 +28,6 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 /** Holds one stack of fuel and burns just enough of it to keep its conduits at the set temperature. */
 public class FireboxBlockEntity extends BaseContainerBlockEntity implements HeatHolder {
     public static final double HEAT_PER_TICK = 40;
-    public static final int MIN_TARGET = 400;
-    public static final int MAX_TARGET = 1800;
-    private static final int STEP = 100;
 
     private final HeatNode heat = HeatNode.device(this);
     private NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
@@ -100,11 +98,8 @@ public class FireboxBlockEntity extends BaseContainerBlockEntity implements Heat
         return amount > 0;
     }
 
-    /** Goes up or down one step, and around at either end. */
-    void changeTarget(int steps) {
-        int next = target + steps * STEP;
-        target = next > MAX_TARGET ? MIN_TARGET : next < MIN_TARGET ? MAX_TARGET : next;
-        setChanged();
+    void turnDial(boolean up, TemperatureUnit unit) {
+        setTarget(TemperatureDial.turn(target, up, unit));
     }
 
     public int target() {
@@ -112,13 +107,12 @@ public class FireboxBlockEntity extends BaseContainerBlockEntity implements Heat
     }
 
     public void setTarget(int target) {
-        this.target = Math.clamp(target, MIN_TARGET, MAX_TARGET);
+        this.target = Math.clamp(target, TemperatureDial.MIN, TemperatureDial.MAX);
         setChanged();
     }
 
     /** One line for the player: what it is set to, how hot it is, and anything that is holding it back. */
-    Component describe() {
-        TemperatureUnit unit = TemperatureUnit.FAHRENHEIT;
+    Component describe(TemperatureUnit unit) {
         ItemStack fuel = items.getFirst();
         int top = Math.max(burning > 0 ? burningTop : 0, Fuel.topTemperature(fuel));
         Component problem = null;

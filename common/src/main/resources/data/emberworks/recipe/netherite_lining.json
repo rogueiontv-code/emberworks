@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "emberworks:diamond_lining",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "emberworks:netherite_lining",
+    "count": 1
+  }
+}

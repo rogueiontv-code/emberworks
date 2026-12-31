@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    " B ",
+    " L "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:blast_furnace",
+    "L": "emberworks:copper_lining"
+  },
+  "result": {
+    "id": "emberworks:smelter",
+    "count": 1
+  }
+}

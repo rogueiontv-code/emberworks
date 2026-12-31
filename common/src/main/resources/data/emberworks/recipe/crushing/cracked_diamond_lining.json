@@ -1,0 +1,15 @@
+{
+  "type": "emberworks:crushing",
+  "ingredients": [
+    {
+      "ingredient": "emberworks:cracked_diamond_lining",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 2
+  },
+  "time": 160,
+  "min_temperature": 600
+}

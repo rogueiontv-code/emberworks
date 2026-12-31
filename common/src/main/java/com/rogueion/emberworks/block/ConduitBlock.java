@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -27,9 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Carries heat. Every conduit it touches shares one temperature, and it glows to show how hot that is. */
 public class ConduitBlock extends Block implements EntityBlock, HeatBlock {
-    /** Matches the order of {@link HeatBand}: cold, dull red, orange, yellow-white. */
-    public static final IntegerProperty GLOW = IntegerProperty.create("glow", 0, HeatBand.values().length - 1);
-
     private static final Map<Direction, BooleanProperty> SIDES = PipeBlock.PROPERTY_BY_DIRECTION;
     private static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11);
     private static final Map<Direction, VoxelShape> ARMS = Map.of(

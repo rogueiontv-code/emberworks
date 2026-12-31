@@ -1,0 +1,15 @@
+{
+  "type": "emberworks:crushing",
+  "ingredients": [
+    {
+      "ingredient": "emberworks:cracked_iron_lining",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 2
+  },
+  "time": 160,
+  "min_temperature": 600
+}

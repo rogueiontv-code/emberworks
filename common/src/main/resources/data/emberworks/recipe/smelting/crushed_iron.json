@@ -1,0 +1,15 @@
+{
+  "type": "emberworks:smelting",
+  "ingredients": [
+    {
+      "ingredient": "emberworks:crushed_iron",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "time": 80,
+  "min_temperature": 1100
+}

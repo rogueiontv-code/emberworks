@@ -15,6 +15,10 @@ public enum TemperatureUnit {
         return this == CELSIUS ? (fahrenheit - 32) * 5 / 9 : fahrenheit;
     }
 
+    public double toFahrenheit(double degrees) {
+        return this == CELSIUS ? degrees * 9 / 5 + 32 : degrees;
+    }
+
     /** For example "1,500°F" or "816°C". */
     public String format(double fahrenheit) {
         return String.format(java.util.Locale.ROOT, "%,d%s", Math.round(fromFahrenheit(fahrenheit)), symbol);

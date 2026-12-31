@@ -1,0 +1,15 @@
+{
+  "type": "emberworks:pressing",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "emberworks:iron_plate",
+    "count": 1
+  },
+  "time": 80,
+  "min_temperature": 600
+}

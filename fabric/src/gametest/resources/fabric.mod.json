@@ -5,7 +5,6 @@
   "name": "Emberworks Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["com.rogueion.emberworks.test.Preview"],
     "fabric-gametest": ["com.rogueion.emberworks.test.EmberworksTests", "com.rogueion.emberworks.test.MachineTests"]
   }
 }

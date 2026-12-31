@@ -43,8 +43,8 @@ public class Preview implements FabricClientGameTest {
             context.takeScreenshot("natural");
             int n = 0;
             for (BlockPos site : SiteCheck.all) {
-                server.runOnServer(s -> top = s.overworld().getHeight(Heightmap.Types.WORLD_SURFACE, site.getX(), site.getZ()));
-                server.runCommand("tp @a " + (site.getX() + 14) + " " + (top + 6) + " " + (site.getZ() + 14) + " 135 22");
+                server.runOnServer(s -> { s.overworld().getChunk(site.getX() >> 4, site.getZ() >> 4); top = s.overworld().getHeight(Heightmap.Types.WORLD_SURFACE, site.getX(), site.getZ()); });
+                server.runCommand("tp @a " + (site.getX() + 12) + " " + (top + 9) + " " + (site.getZ() + 12) + " 135 34");
                 context.waitTicks(260);
                 context.takeScreenshot("site" + n);
                 if (++n == 7) break;

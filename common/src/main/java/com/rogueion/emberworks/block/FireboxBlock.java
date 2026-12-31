@@ -35,7 +35,7 @@ public class FireboxBlock extends BaseEntityBlock implements HeatBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public FireboxBlock(BlockBehaviour.Properties properties) {
+    public FireboxBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }

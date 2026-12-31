@@ -38,7 +38,7 @@ public class ConduitBlock extends Block implements EntityBlock, HeatBlock {
 
     private final Function<BlockState, VoxelShape> shapes;
 
-    public ConduitBlock(BlockBehaviour.Properties properties) {
+    public ConduitBlock(Properties properties) {
         super(properties);
         BlockState state = stateDefinition.any().setValue(GLOW, 0);
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);

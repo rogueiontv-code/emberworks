@@ -27,7 +27,7 @@ public class HeatVentBlock extends BaseEntityBlock implements HeatBlock {
     /** True while it lets heat out. */
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public HeatVentBlock(BlockBehaviour.Properties properties) {
+    public HeatVentBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(LIT, false));
     }

@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class MachineBlock extends HeatMachineBlock {
     private final MachineKind kind;
 
-    public MachineBlock(MachineKind kind, BlockBehaviour.Properties properties) {
+    public MachineBlock(MachineKind kind, Properties properties) {
         super(properties);
         this.kind = kind;
     }

@@ -5,9 +5,11 @@ import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.rogueion.emberworks.Emberworks;
 import com.rogueion.emberworks.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -28,6 +30,9 @@ public record RichDepositFeature(boolean natural, Optional<Ore> ore) implements 
             Codec.BOOL.optionalFieldOf("natural", false).forGetter(RichDepositFeature::natural),
             Ore.CODEC.optionalFieldOf("ore").forGetter(RichDepositFeature::ore)
     ).apply(instance, RichDepositFeature::new));
+
+    /** The natural ground a deposit can grow through. */
+    public static final TagKey<Block> REPLACES = TagKey.create(Registries.BLOCK, Emberworks.id("deposit_replaces"));
 
     private static final int PATCH_RADIUS = 4;
     private static final int BALL_RADIUS = 4;
@@ -103,6 +108,6 @@ public record RichDepositFeature(boolean natural, Optional<Ore> ore) implements 
     /** Only swaps natural ground, never air, water, or anything somebody built. */
     private static void replace(WorldGenLevel level, BlockPos pos, BlockState state) {
         BlockState old = level.getBlockState(pos);
-        if (old.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES)) level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        if (old.is(REPLACES)) level.setBlock(pos, state, Block.UPDATE_CLIENTS);
     }
 }

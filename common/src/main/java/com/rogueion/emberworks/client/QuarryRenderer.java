@@ -50,9 +50,25 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity, Qu
         models.updateForTopItem(state.rod, PartModels.part("quarry_rod"), ItemDisplayContext.NONE, quarry.getLevel(), null, 0);
         models.updateForTopItem(state.head, PartModels.part("quarry_head"), ItemDisplayContext.NONE, quarry.getLevel(), null, 0);
 
-        // The light inside the hole, not up at the quarry.
-        BlockPos head = quarry.getBlockPos().offset(Math.round(state.x), (int) Math.floor(state.y + 0.5F) + 1, Math.round(state.z));
-        state.headLight = quarry.getLevel() == null ? state.lightCoords : LightCoordsUtil.getLightCoords(quarry.getLevel(), head);
+        if (quarry.getLevel() == null) {
+            state.headLight = state.lightCoords;
+            return;
+        }
+        // The light inside the hole, not up at the quarry. The head can be inside a solid block, so use the
+        // brightest of the space around it and the middle of the hole.
+        BlockPos head = quarry.getBlockPos().offset(Math.round(state.x), Math.round(state.y - 0.5F), Math.round(state.z));
+        BlockPos middle = new BlockPos(quarry.getBlockPos().getX(), head.getY(), quarry.getBlockPos().getZ());
+        state.headLight = 0;
+        for (BlockPos pos : new BlockPos[] {head, head.above(), middle, middle.above()}) {
+            if (pos.getY() < quarry.getBlockPos().getY()) state.headLight = brightest(state.headLight, LightCoordsUtil.getLightCoords(quarry.getLevel(), pos));
+        }
+        // On the first layer everything below can still be solid.
+        if (state.headLight == 0) state.headLight = state.lightCoords;
+    }
+
+    /** Block light and sky light are packed into one number, so compare them separately. */
+    private static int brightest(int a, int b) {
+        return Math.max(a & 0xFFFF, b & 0xFFFF) | Math.max(a >>> 16, b >>> 16) << 16;
     }
 
     @Override

@@ -151,7 +151,7 @@ public class MachineTests {
         machine.setItem(MachineBlockEntity.FIRST_INPUT, new ItemStack(ModItems.CRUSHED_ORES.get("iron"), 7));
         machine.setLining(new InstalledLining(Lining.NETHERITE, 500));
         BlockPos pos = helper.absolutePos(MACHINE);
-        var drops = Block.getDrops(helper.getBlockState(MACHINE), helper.getLevel(), pos, machine);
+        var drops = Block.getDrops(helper.getBlockState(MACHINE), helper.getLevel(), pos, machine, null, new ItemStack(Items.IRON_PICKAXE));
         helper.assertValueEqual(drops.size(), 1, "drops");
         helper.assertTrue(new InstalledLining(Lining.NETHERITE, 500).equals(drops.getFirst().get(ModComponents.LINING)), "the item should keep the lining");
         helper.getLevel().destroyBlock(pos, false);
@@ -159,7 +159,7 @@ public class MachineTests {
 
         // A machine with a new Copper Lining has nothing extra on it, so it stacks.
         helper.setBlock(MACHINE, state(MachineKind.SMELTER));
-        drops = Block.getDrops(helper.getBlockState(MACHINE), helper.getLevel(), pos, helper.getLevel().getBlockEntity(pos));
+        drops = Block.getDrops(helper.getBlockState(MACHINE), helper.getLevel(), pos, helper.getLevel().getBlockEntity(pos), null, new ItemStack(Items.IRON_PICKAXE));
         helper.assertTrue(ItemStack.isSameItemSameComponents(drops.getFirst(), new ItemStack(ModItems.MACHINES.get(MachineKind.SMELTER))), "should stack with a new one");
         helper.succeed();
     }

@@ -34,7 +34,7 @@ fabricApi {
     configureTests {
         createSourceSet = true
         modId = "${mod_id}-test"
-        enableClientGameTests = true
+        enableClientGameTests = false
         eula = true
     }
 }

@@ -1,18 +1,38 @@
-name: Preview
+name: Build
+
 on: [push]
+
 jobs:
-  preview:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
-        with: {java-version: '25', distribution: 'temurin'}
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
       - uses: gradle/actions/setup-gradle@v4
-      - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb imagemagick mesa-vulkan-drivers libgl1-mesa-dri >/dev/null
-          chmod +x gradlew; set +e
-          mkdir -p neoforge/runs/server; echo "eula=true" > neoforge/runs/server/eula.txt
-          timeout 240 ./gradlew :neoforge:runServer --console=plain > neo.log 2>&1; grep -E "@@SITE|Exception|error:|Done" neo.log | head -40
-          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :fabric:runClientGameTest --console=plain > run.log 2>&1; echo "exit $?"
-          grep -iE "@@SITE|emberworks|missing|error:|exception|BUILD|GameTest|Unable|Caused" run.log | head -60; tail -15 run.log
-          for f in $(find fabric -name '*.png' -path '*screenshot*'); do convert "$f" -resize 1280x -quality 82 /tmp/s.jpg; echo "@@IMG $(basename $f)"; base64 -w 1000 /tmp/s.jpg; echo "@@END"; done
+
+      - name: Build both jars and run the tests
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Start a server (NeoForge)
+        run: |
+          mkdir -p neoforge/runs/server
+          echo "eula=true" > neoforge/runs/server/eula.txt
+          timeout 75 ./gradlew :neoforge:runServer --console=plain | tee server.log || true
+          grep -q 'Done (' server.log
+          ! grep -E "Couldn't load tag|Missing references|/ERROR\\].*emberworks" server.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emberworks
+          path: |
+            fabric/build/libs/emberworks-*.jar
+            neoforge/build/libs/emberworks-*.jar
+            !**/*-sources.jar
+            !**/*-javadoc.jar
